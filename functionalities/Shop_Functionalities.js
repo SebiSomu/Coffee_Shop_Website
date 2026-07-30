@@ -1,9 +1,10 @@
 document.addEventListener("DOMContentLoaded", async function () {
+    const API_BASE_URL = "http://127.0.0.1:8000/api";
     // Check for local file protocol (CORS issues)
     if (window.location.protocol === 'file:') {
         const corsWarning = document.createElement('div');
         corsWarning.style.cssText = 'position:fixed; top:0; left:0; width:100%; background:#ff4444; color:white; text-align:center; padding:10px; z-index:9999; font-weight:bold; font-family:sans-serif;';
-        corsWarning.innerHTML = '⚠️ CORS Error: Please open this site via http://localhost/ (XAMPP) instead of opening the file directly.';
+        corsWarning.innerHTML = 'CORS Error: Please open this site via http://localhost/ (XAMPP) instead of opening the file directly.';
         document.body.prepend(corsWarning);
     }
 
@@ -105,7 +106,12 @@ document.addEventListener("DOMContentLoaded", async function () {
         }
     });
 
-    document.querySelectorAll(".add-to-cart")?.forEach((button) => {
+    // Scoped to ".coffee-item .add-to-cart" rather than just ".add-to-cart" —
+    // Order.html's "Place Order Now" button also has the .add-to-cart class
+    // (for shared button styling), but it isn't inside a .coffee-item wrapper.
+    // The old unscoped selector matched that button too, and calling
+    // .closest(".coffee-item") on it returned null, crashing this handler.
+    document.querySelectorAll(".coffee-item .add-to-cart")?.forEach((button) => {
         button.addEventListener("click", () => {
             const coffeeItem = button.closest(".coffee-item");
             const name = coffeeItem.querySelector("h3").innerText;
@@ -339,7 +345,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
         showCustomAlert("Sending order...");
 
-        fetch(base + 'php-server/save_order.php', {
+        fetch(API_BASE_URL + '/orders', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -395,7 +401,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             })
             .catch(error => {
                 console.error('Network error:', error);
-                showCustomAlert("Network error. Check if server is running and save_order.php exists.");
+                showCustomAlert("Network error. Check if the Laravel server is running (php artisan serve).");
             });
     }
 
@@ -444,7 +450,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                     return;
                 }
                 ordersList.innerHTML = `<p class="empty-history">Loading your orders, ${currentUser.name}...</p>`;
-                const response = await fetch(base + 'php-server/get_orders.php', {
+                const response = await fetch(API_BASE_URL + '/orders', {
                     headers: {
                         'X-Admin-Password': 'CoffeeTime+2025!'
                     }
@@ -475,8 +481,11 @@ document.addEventListener("DOMContentLoaded", async function () {
 
                         const cardsContainer = document.getElementById("orders-cards");
                         userOrders.slice().sort((a, b) => b.id - a.id).forEach((order) => {
-                            let items = [];
-                            try { items = JSON.parse(order.order_data); } catch {}
+                            // NOTE: Laravel's Order model casts `order_data` to an array
+                            // automatically, so it arrives here already parsed — no
+                            // JSON.parse() needed (the old raw-PHP API sent it as a
+                            // JSON string, which is why the original code parsed it).
+                            const items = Array.isArray(order.order_data) ? order.order_data : [];
 
                             const itemsHTML = items.map(item => `
                                 <div style="display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 0.5rem;">
@@ -516,7 +525,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 }
             } catch (error) {
                 console.error('Error loading orders:', error);
-                ordersList.innerHTML = `<p class="empty-history">Error loading orders: ${error.message}<br>Check if server is running and php-server/get_orders.php exists.</p>`;
+                ordersList.innerHTML = `<p class="empty-history">Error loading orders: ${error.message}<br>Check if the Laravel server is running (php artisan serve) and /api/orders is reachable.</p>`;
             }
         }
 
@@ -659,7 +668,7 @@ document.addEventListener("DOMContentLoaded", async function () {
             showCustomAlert("Submitting your rating...");
 
             try {
-                const response = await fetch(base + 'php-server/save_rating.php', {
+                const response = await fetch(API_BASE_URL + '/ratings', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -696,7 +705,7 @@ document.addEventListener("DOMContentLoaded", async function () {
                 }
             } catch (error) {
                 console.error('Network error:', error);
-                showCustomAlert("Network error. Check if server is running.");
+                showCustomAlert("Network error. Check if the Laravel server is running (php artisan serve).");
             }
         });
     }
@@ -705,7 +714,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     if (recentRatingsContainer) {
         async function loadRatingsFromDatabase() {
             try {
-                const response = await fetch(base + 'php-server/get_ratings.php');
+                const response = await fetch(API_BASE_URL + '/ratings');
                 if (!response.ok) throw new Error("Server error");
 
                 const data = await response.json();
