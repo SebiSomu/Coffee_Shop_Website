@@ -11,8 +11,9 @@
 <body class="rateus-page">
     <nav id="topNav">
         <div class="logo" onclick="window.location.href='../index.html'" style="cursor:pointer">CoffeeTime</div>
-        
-        <button id="mobile-toggle" class="mobile-toggle" style="display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--primary);">
+
+        <button id="mobile-toggle" class="mobile-toggle"
+            style="display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--primary);">
             <span id="open-icon">☰</span>
             <span id="close-icon" style="display: none;">✕</span>
         </button>
@@ -30,7 +31,8 @@
             <h2 class="auxiliarySitesTitles">Your Feedback</h2>
         </div>
 
-        <div style="max-width: 600px; margin: 40px auto; background: white; padding: 3rem; border-radius: 32px; box-shadow: var(--shadow); border: 1px solid var(--border)">
+        <div
+            style="max-width: 600px; margin: 40px auto; background: white; padding: 3rem; border-radius: 32px; box-shadow: var(--shadow); border: 1px solid var(--border)">
             <div id="starRating" class="star-rating" style="margin-bottom: 1rem;">
                 <span class="star" data-rating="1">★</span>
                 <span class="star" data-rating="2">★</span>
@@ -39,7 +41,9 @@
                 <span class="star" data-rating="5">★</span>
             </div>
 
-            <p id="ratingText" style="text-align: center; color: var(--primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 2rem;">Click to rate</p>
+            <p id="ratingText"
+                style="text-align: center; color: var(--primary); font-weight: 700; font-size: 1.2rem; margin-bottom: 2rem;">
+                Click to rate</p>
 
             <form id="reviewForm">
                 <div class="form-group">
@@ -49,10 +53,12 @@
 
                 <div class="form-group">
                     <label for="reviewText">Your Review (Optional)</label>
-                    <textarea id="reviewText" rows="5" placeholder="Tell us about your experience..." style="width: 100%; padding: 1rem; border-radius: 12px; border: 1px solid var(--border); font-family: inherit; font-size: 1rem;"></textarea>
+                    <textarea id="reviewText" rows="5" placeholder="Tell us about your experience..."
+                        style="width: 100%; padding: 1rem; border-radius: 12px; border: 1px solid var(--border); font-family: inherit; font-size: 1rem;"></textarea>
                 </div>
 
-                <button type="submit" id="submitReview" class="add-to-cart" disabled style="background: var(--primary); color: white; margin-top: 1rem;">Submit My Review</button>
+                <button type="submit" id="submitReview" class="add-to-cart" disabled
+                    style="background: var(--primary); color: white; margin-top: 1rem;">Submit My Review</button>
             </form>
         </div>
 
@@ -65,7 +71,12 @@
     </div>
 
     <div id="footer-placeholder"></div>
-    <script src="../functionalities/Shop_Functionalities.js"></script>
+
+    <script type="module" src="../functionalities/js/cors-warning.js"></script>
+    <script type="module" src="../functionalities/js/footer.js"></script>
+    <script type="module" src="../functionalities/js/navigation.js"></script>
+    <script type="module" src="../functionalities/js/cart.js"></script>
+    <script type="module" src="../functionalities/js/ratings.js"></script>
 </body>
 
 </html>

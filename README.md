@@ -1,6 +1,6 @@
 # Coffee Time - Interactive Coffee Shop Website
 
-Coffee Time is a modern, responsive local web application designed for a premium coffee shop experience. It features a full ordering system (cart functionality), a review system, and a dynamic history of orders, all built with a clean and professional architecture.
+Coffee Time is a modern, responsive web application designed for a premium coffee shop experience. It features a full ordering system (cart functionality), a review system, and a dynamic history of orders, all built with a clean and professional architecture.
 
 ## Key Features
 
@@ -33,6 +33,7 @@ Coffee Time is a modern, responsive local web application designed for a premium
 ## Development Highlights
 
 *   Vanilla JS Implementation: No external libraries or frameworks used for the frontend logic, ensuring high performance and deep control over DOM manipulation.
+*   Modular ES Modules: Frontend logic is split into focused, single-responsibility modules (cart, checkout, ratings, animations, etc.) using native `import`/`export`, loaded via `<script type="module">` — no bundler required.
 *   Clean Architecture: Systematic separation of styling, logic, and presentation layers on the frontend, and MVC separation (Models, Controllers, Form Requests) on the backend.
 *   Data Persistence: Use of sessionStorage and localStorage for user state management on the client, backed by a relational MySQL database on the server.
 *   Security: Custom middleware protects the admin-only order-listing endpoint, input validation is enforced via Laravel Form Requests, and Eloquent's parameterized queries protect against SQL injection.
@@ -53,7 +54,18 @@ Coffee_Shop_Website/
 ├── vanilla-js/
 │   ├── index.html, pages/*.html      ← Frontend pages (served via XAMPP/Apache)
 │   ├── css/                          ← Stylesheets
-│   ├── functionalities/              ← Shop_Functionalities.js (cart, orders, ratings logic)
+│   ├── functionalities/
+│   │   └── js/                       ← Frontend logic, split into ES modules:
+│   │       ├── config.js             ←   Shared API base URL + relative path helper
+│   │       ├── alert.js              ←   Custom toast/alert component
+│   │       ├── cors-warning.js       ←   file:// protocol warning banner
+│   │       ├── footer.js             ←   Footer partial loader
+│   │       ├── navigation.js         ←   Mobile nav toggle + data-target buttons
+│   │       ├── cart.js               ←   Cart state, add-to-cart, cart rendering, nav badge
+│   │       ├── order-checkout.js     ←   Checkout modal, validation, order submission
+│   │       ├── orders-history.js     ←   Order history fetching + rendering
+│   │       ├── animations.js         ←   "Our Story" section animations
+│   │       └── ratings.js            ←   Star rating input, review submission, reviews display
 │   └── php-server/                   ← Laravel application (the API backend)
 │       ├── app/Http/Controllers/Api/ ← OrderController, RatingController
 │       ├── app/Http/Requests/        ← StoreOrderRequest, StoreRatingRequest
