@@ -1,3 +1,4 @@
+"use strict";
 document.addEventListener("DOMContentLoaded", function () {
     const specialMessage = document.getElementById("goodVibes");
     if (specialMessage) {
@@ -38,7 +39,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
         observer.observe(specialMessage);
     }
-
     const storyElements = document.querySelectorAll("#story h3, .story-text");
     if (storyElements.length > 0) {
         const observer2 = new IntersectionObserver((entries) => {
@@ -52,3 +52,4 @@ document.addEventListener("DOMContentLoaded", function () {
         storyElements.forEach(el => observer2.observe(el));
     }
 });
+//# sourceMappingURL=animations.js.map

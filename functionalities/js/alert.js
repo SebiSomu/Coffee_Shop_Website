@@ -1,5 +1,4 @@
 // Small reusable "toast" style alert used across all pages.
-
 export function showCustomAlert(message) {
     const alertBox = document.createElement("div");
     alertBox.classList.add("custom-alert");
@@ -11,3 +10,4 @@ export function showCustomAlert(message) {
         setTimeout(() => alertBox.remove(), 400);
     }, 3000);
 }
+//# sourceMappingURL=alert.js.map

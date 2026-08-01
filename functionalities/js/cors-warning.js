@@ -1,5 +1,5 @@
+"use strict";
 // Displays a warning banner if the site is opened via file:// instead of a real server.
-
 document.addEventListener("DOMContentLoaded", function () {
     if (window.location.protocol === 'file:') {
         const corsWarning = document.createElement('div');
@@ -8,3 +8,4 @@ document.addEventListener("DOMContentLoaded", function () {
         document.body.prepend(corsWarning);
     }
 });
+//# sourceMappingURL=cors-warning.js.map
