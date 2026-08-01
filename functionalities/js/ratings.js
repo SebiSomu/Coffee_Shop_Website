@@ -1,6 +1,3 @@
-// Star rating input + review submission (RateUs.html), and the "recent reviews"
-// display used on both index.html and RateUs.html.
-
 import { API_BASE_URL, base } from './config.js';
 import { showCustomAlert } from './alert.js';
 

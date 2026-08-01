@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ES2022",
+    "moduleResolution": "Bundler",
+    "lib": ["ES2020", "DOM"],
+    "outDir": "./functionalities/js",
+    "rootDir": "./functionalities/ts",
+    "strict": true,
+    "sourceMap": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": ["functionalities/ts/**/*.ts"]
+}
